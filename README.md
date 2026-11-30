@@ -29,6 +29,30 @@
 - **On livliv.ai**: each character's page there plays it with the same renderer. Start at
   [livliv.ai/discover](https://livliv.ai/discover).
 
+## Docker
+
+The repository is a static browser library, so the Docker image is one nginx service with no database or environment secrets.
+
+```sh
+docker compose up --build -d
+```
+
+Then open `http://127.0.0.1:8080/`. The image serves the rebuilt demo with local MediaPipe and Three assets, so face tracking does not depend on external CDNs at runtime.
+
+Optional settings:
+
+```sh
+cp .env.example .env
+```
+
+Set `WEB_BIND` and `WEB_PORT` in `.env` before starting. Remote HTTP deployments cannot use browser camera or microphone; use HTTPS or keep `WEB_BIND=127.0.0.1`.
+
+Stop with:
+
+```sh
+docker compose down
+```
+
 ## Project LivLiv
 
 We want the art of creating characters to belong to everyone.
