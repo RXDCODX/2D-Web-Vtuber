@@ -53,6 +53,16 @@
       const m = await loadWithFallback(player, source, { onProgress: done.progress })
       status.textContent = `${m.name} · ${m.format} ${m.version} · mark: ${m.watermark ?? 'none'}${m.meta?.license ? ` · ${m.meta.license.id}` : ''}`
       controls(m)
+  if (cleanMode) {
+    try {
+      const { startFaceTracking } = await import('../dist/tracking.js')
+      await startFaceTracking(player, { wasmUrl: '/mediapipe/wasm', modelUrl: '/mediapipe/face_landmarker.task' })
+    } catch (e) { console.warn('Automatic camera start failed:', e) }
+    try {
+      const { startLipSync } = await import('../dist/voice.js')
+      await startLipSync(player)
+    } catch (e) { console.warn('Automatic microphone start failed:', e) }
+  }
     } catch (e) {
       if (e.name === 'AbortError') return  // another was picked meanwhile
       status.textContent = e.message
