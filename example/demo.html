@@ -35,6 +35,11 @@
   watchContext(player)
   const bar = document.getElementById('bar'), status = document.getElementById('status')
   window.player = player  // to try things in the console
+  const cleanMode = __q.has('clean') || __q.get('hud') === '0' || __q.has('nohud')
+  if (cleanMode) {
+    const originalLoad = player.load.bind(player)
+    player.load = async (...args) => { const result = await originalLoad(...args); player.mark.set('none', null); return result }
+  }
 
   const button = (text, onClick) => {
     const b = document.createElement('button'); b.textContent = text; b.onclick = () => onClick(b); bar.append(b); return b
