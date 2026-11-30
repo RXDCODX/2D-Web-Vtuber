@@ -18,7 +18,7 @@ RUN mkdir -p /site/dist /site/example /site/characters \
     /site/vendor/three-vrm \
  && cp -a dist/. /site/dist/ \
  && cp -a characters/. /site/characters/ \
- && cp example/camera.js example/errors.js example/loading.js example/vrm.html /site/example/ \
+ && cp example/camera.js example/errors.js example/loading.js example/vrm.html example/demo.html /site/example/ \
  && cp node_modules/@mediapipe/tasks-vision/vision_bundle.mjs /site/mediapipe/ \
  && cp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.* \
        node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.* \
