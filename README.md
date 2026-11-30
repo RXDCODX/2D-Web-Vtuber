@@ -171,6 +171,12 @@ cp .env.example .env
 
 Set `WEB_BIND` and `WEB_PORT` in `.env` before starting. Remote HTTP deployments cannot use browser camera or microphone; use HTTPS or keep `WEB_BIND=127.0.0.1`.
 
+Put your own character files in `./custom-characters/` (for example `./custom-characters/mychar.livliv` and its folder). They are served at `/custom-characters/...` without rebuilding the image. In OBS, use a Browser Source with a URL such as:
+
+```text
+http://127.0.0.1:8080/?model=/custom-characters/mychar.livliv
+```
+
 Stop with:
 
 ```sh
